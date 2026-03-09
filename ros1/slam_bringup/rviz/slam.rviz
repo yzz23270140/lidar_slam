@@ -1,0 +1,56 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Displays:
+    - Class: rviz/Grid
+      Name: Grid
+      Plane Cell Count: 50
+      Reference Frame: map
+      Enabled: true
+
+    - Class: rviz/TF
+      Name: TF
+      Show Arrows: true
+      Show Names: true
+      Enabled: true
+
+    - Class: rviz/LaserScan
+      Name: LaserScan
+      Topic: /scan
+      Color Transformer: FlatColor
+      Color: 255; 0; 0
+      Size (m): 0.03
+      Decay Time: 0
+      Enabled: true
+
+    - Class: rviz/Map
+      Name: Map
+      Topic: /map
+      Draw Behind: true
+      Color Scheme: map
+      Enabled: true
+
+    - Class: rviz/Odometry
+      Name: RF2O Odometry
+      Topic: /odom
+      Keep: 200
+      Shape:
+        Alpha: 0.5
+        Color: 0; 255; 0
+        Shaft Length: 0.05
+        Head Length: 0.02
+      Enabled: true
+
+  Global Options:
+    Fixed Frame: map
+    Frame Rate: 30
+
+  Views:
+    Current:
+      Class: rviz/TopDownOrtho
+      Scale: 50
+      X: 0
+      Y: 0

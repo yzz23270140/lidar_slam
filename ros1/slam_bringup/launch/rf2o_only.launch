@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- ============================================================ -->
+  <!-- 单独测试RF2O激光里程计 (不带SLAM)                               -->
+  <!--                                                               -->
+  <!-- 用法:                                                          -->
+  <!--   1. 先启动雷达驱动                                            -->
+  <!--   2. roslaunch slam_bringup rf2o_only.launch                   -->
+  <!--   3. 在RViz中观察TF和Odometry箭头是否正常                      -->
+  <!-- ============================================================ -->
+
+  <arg name="scan_topic"  default="/scan"/>
+  <arg name="laser_frame" default="laser_link"/>
+  <arg name="base_frame"  default="base_link"/>
+
+  <arg name="publish_static_tf" default="true"/>
+  <arg name="laser_x" default="0.0"/>
+  <arg name="laser_y" default="0.0"/>
+  <arg name="laser_z" default="0.1"/>
+
+  <!-- 静态TF -->
+  <node if="$(arg publish_static_tf)"
+        pkg="tf2_ros" type="static_transform_publisher"
+        name="base_to_laser_tf"
+        args="$(arg laser_x) $(arg laser_y) $(arg laser_z) 0 0 0 $(arg base_frame) $(arg laser_frame)"/>
+
+  <!-- RF2O -->
+  <node pkg="rf2o_laser_odometry" type="rf2o_laser_odometry_node"
+        name="rf2o_laser_odometry" output="screen">
+    <param name="laser_scan_topic"     value="$(arg scan_topic)"/>
+    <param name="odom_topic"           value="/odom"/>
+    <param name="base_frame_id"        value="$(arg base_frame)"/>
+    <param name="odom_frame_id"        value="odom"/>
+    <param name="laser_frame_id"       value="$(arg laser_frame)"/>
+    <param name="publish_tf"           value="true"/>
+    <param name="init_pose_from_topic" value=""/>
+    <param name="freq"                 value="10.0"/>
+    <param name="verbose"              value="true"/>
+  </node>
+
+  <!-- RViz (Fixed Frame 设为 odom, 因为没有SLAM所以没有map) -->
+  <node pkg="rviz" type="rviz" name="rviz"/>
+</launch>

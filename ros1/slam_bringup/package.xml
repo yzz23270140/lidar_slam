@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>slam_bringup</name>
+  <version>1.0.0</version>
+  <description>RF2O + SLAM (Gmapping / slam_toolbox)</description>
+  <maintainer email="yanyu@test.com">yanyu</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>rf2o_laser_odometry</exec_depend>
+  <exec_depend>gmapping</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>map_server</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>rviz</exec_depend>
+</package>

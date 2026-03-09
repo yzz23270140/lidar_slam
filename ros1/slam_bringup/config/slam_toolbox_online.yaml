@@ -1,0 +1,86 @@
+# ============================================================
+# slam_toolbox 异步在线建图参数
+# 配合RF2O激光里程计
+# ============================================================
+
+# --- 求解器插件 ---
+solver_plugin: solver_plugins::CeresSolver
+ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+ceres_preconditioner: SCHUR_JACOBI
+ceres_trust_strategy: LEVENBERG_MARQUARDT
+ceres_dogleg_type: TRADITIONAL_DOGLEG
+ceres_loss_function: None
+
+# --- 坐标系 ---
+odom_frame: odom
+map_frame: map
+base_frame: base_link
+
+# --- 扫描话题 ---
+scan_topic: /scan
+
+# --- 模式 ---
+mode: mapping                     # mapping / localization
+
+# --- 是否使用里程计 ---
+# ★ 我们有RF2O, 所以scan matching会结合里程计初始估计
+# slam_toolbox自动从TF获取里程计信息 (odom→base_link)
+
+# --- 地图参数 ---
+resolution: 0.05                  # 地图分辨率 5cm
+                                  # 树莓派: 0.055
+map_update_interval: 2.0          # 地图更新间隔(秒)
+
+# --- 扫描参数 ---
+max_laser_range: 10.0             # ★ 最大激光距离, 根据你的雷达调整
+minimum_time_interval: 0.2        # 两次扫描最小时间间隔(秒)
+                                  # 防止处理过快
+
+# --- 变换参数 ---
+transform_timeout: 0.2            # TF查询超时
+tf_buffer_duration: 30.0          # TF缓冲时长
+
+# --- 扫描匹配 ---
+use_scan_matching: true           # ★ 使用扫描匹配
+use_scan_barycenter: true         # 使用扫描重心
+scan_buffer_size: 10              # 扫描缓冲区大小
+scan_buffer_maximum_scan_distance: 10.0  # 缓冲区最大距离
+minimum_travel_distance: 0.3      # 最小移动距离才更新(米)
+minimum_travel_heading: 0.3       # 最小旋转角度才更新(弧度 ≈17°)
+
+# --- 相关性扫描匹配 (粗匹配) ---
+link_match_minimum_response_fine: 0.1
+link_scan_maximum_distance: 1.5   # 关联扫描的最大距离
+loop_search_maximum_distance: 3.0 # ★ 回环检测搜索距离
+
+# --- 回环检测 ---
+do_loop_closing: true             # ★ 开启回环检测!
+                                  # 这是slam_toolbox比Gmapping强的地方
+loop_match_minimum_chain_size: 10
+loop_match_maximum_variance_coarse: 3.0
+loop_match_minimum_response_coarse: 0.35
+loop_match_minimum_response_fine: 0.45
+
+# --- 位姿图优化 ---
+correlation_search_space_dimension: 0.5     # 搜索空间(米)
+correlation_search_space_resolution: 0.01   # 搜索分辨率
+correlation_search_space_smear_deviation: 0.1
+
+loop_search_space_dimension: 8.0            # 回环搜索空间
+loop_search_space_resolution: 0.05          # 回环搜索分辨率
+loop_search_space_smear_deviation: 0.03
+
+# --- 距离和角度方差惩罚 ---
+distance_variance_penalty: 0.5
+angle_variance_penalty: 1.0
+fine_search_angle_offset: 0.00349  # 精细搜索角度偏移(rad)
+coarse_search_angle_offset: 0.349  # 粗搜索角度偏移(rad)
+coarse_angle_resolution: 0.0349    # 粗搜索角度分辨率
+minimum_angle_penalty: 0.9
+minimum_distance_penalty: 0.5
+
+use_response_expansion: true
+
+# --- 栈大小 (内存相关) ---
+stack_size_to_use: 40000000       # 40MB栈大小
+                                  # 树莓派上如果内存不足可以减小
